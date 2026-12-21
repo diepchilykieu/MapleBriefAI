@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MapleBrief AI — Hands-Free Voice-to-Form AI for Canadian Realtors</title>
+  <meta name="description" content="Stop typing CRM notes at 10 PM. Debrief showings hands-free in 60 seconds—even in underground condo garages. Built for Canadian Realtors (OREA, BCREA, AREA) with PIPEDA-safe privacy." />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #273449;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #ef4444;
+      --accent-hover: #dc2626;
+      --amber: #f59e0b;
+      --green: #10b981;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 36px); }
+
+    /* Nav */
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 17, 32, 0.85);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), #b91c1c);
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+    }
+    .nav-links { display: flex; gap: 24px; align-items: center; font-size: 0.92rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .btn-sm {
+      background: var(--accent);
+      color: #fff !important;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .btn-sm:hover { background: var(--accent-hover); }
+
+    /* Hero */
+    .hero {
+      padding-top: 72px;
+      padding-bottom: 56px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #fca5a5;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(2.1rem, 4vw, 3.1rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+    h1 span { color: var(--accent); }
+    .hero p.lead {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+      max-width: 560px;
+    }
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 18px;
+    }
+    .trust-row span { display: inline-flex; align-items: center; gap: 6px; }
+
+    /* Waitlist Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .card h2 { font-size: 1.25rem; margin-bottom: 6px; }
+    .card .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 20px; }
+
+    .form-group { margin-bottom: 14px; }
+    label { display: block; font-size: 0.82rem; font-weight: 600; color: #cbd5e1; margin-bottom: 6px; }
+    input, select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--accent); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .btn-primary {
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-primary:active { transform: scale(0.99); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .form-note { font-size: 0.78rem; color: var(--muted); text-align: center; margin-top: 10px; }
+    .success-box {
+      display: none;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #a7f3d0;
+      padding: 16px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+    }
+
+    /* Demo Showcase */
+    .section { padding: 64px 0; border-top: 1px solid var(--border); }
+    .section-header { text-align: center; max-width: 680px; margin: 0 auto 42px; }
+    .section-header h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -0.02em; margin-bottom: 10px; }
+    .section-header p { color: var(--muted); }
+
+    .demo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .demo-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .demo-tag {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 12px;
+      display: block;
+    }
+    .quote {
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      padding: 14px 16px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: #e2e8f0;
+      margin-bottom: 14px;
+    }
+    .ai-prompt {
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: #bfdbfe;
+      margin-bottom: 12px;
+    }
+    .field-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .field-row:last-child { border-bottom: none; }
+    .field-label { color: var(--muted); }
+    .field-val { font-weight: 600; text-align: right; }
+    .highlight-yellow {
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 8px;
+      margin: 6px 0;
+    }
+    .badge-verify {
+      display: inline-block;
+      font-size: 0.72rem;
+      background: var(--amber);
+      color: #111827;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+      margin-left: 6px;
+    }
+
+    /* Feature Grid */
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .feature-icon { font-size: 1.5rem; margin-bottom: 12px; }
+    .feature-card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+    .feature-card p { font-size: 0.9rem; color: var(--muted); }
+
+    /* CRM Strip */
+    .crm-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .crm-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    /* FAQ */
+    .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .faq-item h3 { font-size: 1rem; margin-bottom: 8px; }
+    .faq-item p { font-size: 0.9rem; color: var(--muted); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+    .footer-links a:hover { color: var(--text); }
+
+    @media (max-width: 860px) {
+      .hero, .demo-grid, .features-grid, .faq-grid { grid-template-columns: 1fr; }
+      .nav-links a:not(.btn-sm) { display: none; }
+      .hero { padding-top: 40px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="./" class="brand">
+        <div class="brand-badge">🍁</div>
+        <span>MapleBrief AI</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#how-it-works">How It Works</a>
+        <a href="#features">Built for Canada</a>
+        <a href="#faq">FAQ</a>
+        <a href="#waitlist" class="btn-sm">Join Beta Waitlist</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="container hero" id="waitlist">
+      <div>
+        <div class="pill">🇨🇦 Built Exclusively for Canadian Realtors (ON • BC • AB)</div>
+        <h1>Stop Typing CRM Notes at 10 PM. <span>Debrief on the Drive Home.</span></h1>
+        <p class="lead">
+          MapleBrief AI is the hands-free voice-to-form assistant for Canadian real estate agents.
+          Speak for 60 seconds after a showing—even in an underground condo garage—and get structured forms, client follow-up emails, and CRM updates ready before you park.
+        </p>
+        <div class="trust-row">
+          <span>🔒 PIPEDA &amp; Quebec Law 25 Safe</span>
+          <span>📵 100% Offline-First</span>
+          <span>☁️ Zero Raw Audio on Cloud</span>
+          <span>🍁 Hosted in Toronto</span>
+        </div>
+      </div>
+
+      <!-- WAITLIST FORM -->
+      <div class="card">
+        <h2>Join the Canadian Beta</h2>
+        <p class="sub">Get 30 days of MapleBrief Pro free + our <strong>2026 Canadian Realtor Showing &amp; Compliance Kit</strong> (OREA/BCREA/FINTRAC).</p>
+
+        <form id="waitlistForm">
+          <div class="form-group">
+            <label for="email">Work Email *</label>
+            <input type="email" id="email" name="email" placeholder="you@brokerage.ca" required />
+          </div>
+
+          <div class="row-2">
+            <div class="form-group">
+              <label for="province">Province *</label>
+              <select id="province" name="province" required>
+                <option value="ON">Ontario (OREA / GTA)</option>
+                <option value="BC">British Columbia (BCREA)</option>
+                <option value="AB">Alberta (AREA)</option>
+                <option value="QC">Quebec (OACIQ)</option>
+                <option value="OTHER">Other Province</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="platform">Primary Phone *</label>
+              <select id="platform" name="platform" required>
+                <option value="iOS">iPhone (iOS)</option>
+                <option value="Android">Android</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="crm">CRM You Use (Optional)</label>
+            <input type="text" id="crm" name="crm" placeholder="Follow Up Boss, kvCORE, Lofty, Google Sheets..." />
+          </div>
+
+          <button type="submit" id="submitBtn" class="btn-primary">Request Early Access →</button>
+          <p class="form-note">No spam. Canadian data privacy respected. Unsubscribe anytime.</p>
+        </form>
+
+        <div class="success-box" id="successBox">
+          <strong>You're on the list! 🍁</strong><br />
+          We've reserved your early-access spot for the Canadian Realtor Beta. Watch your inbox for your TestFlight / Android Beta invite and free Showing Kit.
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS (BEFORE / AFTER) -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <h2>Not a Passive Voice Recorder. An Active AI Debrief Partner.</h2>
+          <p>Generic note apps dump a messy wall of text. MapleBrief maps your speech to Canadian real estate forms and asks at most 2 ultra-short follow-up questions if you miss a critical detail.</p>
+        </div>
+
+        <div class="demo-grid">
+          <div class="demo-box">
+            <span class="demo-tag">1. You Speak Hands-Free (Car Bluetooth)</span>
+            <div class="quote">
+              "Just finished showing 124 Lakeshore Rd East in Oakville to David and Sarah Chen. Asking $1.28M. They loved the finished basement and school zone, hated the small backyard and busy street noise. I'd say offer interest is 7 out of 10. Need to send comparables tonight."
+            </div>
+            <div class="ai-prompt">
+              <strong>MapleBrief AI (Active Gap-Filling — 1 short prompt):</strong><br />
+              "Got it. What is their max budget and mortgage pre-approval status?"
+            </div>
+            <div class="quote" style="margin-bottom:0; border-left-color: var(--green);">
+              "Max budget $1.3M, already pre-approved with RBC. That's all."
+            </div>
+          </div>
+
+          <div class="demo-box">
+            <span class="demo-tag">2. Ready Before You Park (Structured Form + Trust UX)</span>
+            <div class="field-row">
+              <span class="field-label">Client</span>
+              <span class="field-val">David &amp; Sarah Chen</span>
+            </div>
+            <div class="field-row highlight-yellow">
+              <span class="field-label">Address / Asking <span class="badge-verify">▶ 5s Audio</span></span>
+              <span class="field-val">124 Lakeshore Rd E • $1,280,000</span>
+            </div>
+            <div class="field-row">
+              <span class="field-label">Buyer Budget / Financing</span>
+              <span class="field-val">$1,300,000 (Pre-Approved — RBC)</span>
+            </div>
+            <div class="field-row">
+              <span class="field-label">Objections</span>
+              <span class="field-val">Small backyard, street noise</span>
+            </div>
+            <div class="field-row">
+              <span class="field-label">Offer Interest Score</span>
+              <span class="field-val">7 / 10</span>
+            </div>
+            <div class="field-row">
+              <span class="field-label">1-Tap Actions Generated</span>
+              <span class="field-val" style="color: var(--green);">✓ en-CA Email &nbsp; ✓ Calendar &nbsp; ✓ CRM Push</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <h2>Engineered for Real Canadian Real Estate Workflows</h2>
+          <p>Every detail—from underground condo garages to PIPEDA compliance—is built around how Canadian agents actually work.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">📋</div>
+            <h3>4 Canadian Realtor Forms</h3>
+            <p>Showing Debrief, Buyer Intake (Stress Test, Rate Hold, RRSP HBP), Listing Appointment, and Offer Prep Worksheet (OREA / BCREA / AREA aligned).</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🅿️</div>
+            <h3>Underground Garage Proof</h3>
+            <p>Local-First SQLite vault works 100% offline with zero data loss when you lose 5G in a condo parkade. Syncs automatically the second you drive out.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🎧</div>
+            <h3>2-Second Trust Verification</h3>
+            <p>Prices, MLS numbers, or addresses with lower confidence are highlighted in yellow. Tap once to replay the exact 5-second audio clip and confirm.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🛡️</div>
+            <h3>PIPEDA &amp; Law 25 Privacy</h3>
+            <p>Zero Raw Audio on Cloud—recordings stay encrypted on your phone and auto-delete in 30 days. Synced text data stays exclusively in Toronto, Canada.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🚗</div>
+            <h3>Safe Driving Mode</h3>
+            <p>Trigger via iPhone Action Button, Siri, or Android Driving Mode over car Bluetooth. Hard cap of 2 short prompts + instant voice exit ("Done").</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>No-Code CRM Push</h3>
+            <p>Forward directly via Email-to-CRM or 1-click Zapier/Make templates—no complex OAuth or IT department required.</p>
+          </div>
+        </div>
+
+        <div class="crm-strip">
+          <span class="crm-pill">Follow Up Boss</span>
+          <span class="crm-pill">kvCORE</span>
+          <span class="crm-pill">Lofty</span>
+          <span class="crm-pill">LionDesk</span>
+          <span class="crm-pill">HubSpot</span>
+          <span class="crm-pill">Zapier &amp; Make</span>
+          <span class="crm-pill">Google Sheets &amp; Notion</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h3>Does MapleBrief replace WEBForms or Authentisign?</h3>
+            <p>No. MapleBrief creates verified pre-fill worksheets ("AI Draft — Verify Before Use") and FINTRAC status checklists so you have every number ready before entering official OREA/BCREA/AREA contracts.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Are my client voice recordings stored on the cloud?</h3>
+            <p>Never. Raw audio files stay encrypted locally on your device and auto-delete after 30 days by default. We never train AI models on your client data.</p>
+          </div>
+          <div class="faq-item">
+            <h3>How much will MapleBrief Pro cost?</h3>
+            <p>Early Beta testers get 30 days free and lock in founding-member pricing (expected $29–$39 CAD/month at launch—less than one coffee per showing).</p>
+          </div>
+          <div class="faq-item">
+            <h3>Do you offer Brokerage or Team pilots?</h3>
+            <p>Yes! Managing Brokers and Team Leaders in Ontario, BC, and Alberta can email <strong>teams@maplebrief.ca</strong> for a free 15-minute Lunch &amp; Learn demo + 30-day team pilot.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 MapleBrief AI. Built for Canadian Realtors. Hosted in Canada.</div>
+      <div class="footer-links">
+        <a href="./privacy/">Privacy Policy (PIPEDA)</a>
+        <a href="./terms/">Terms of Use</a>
+        <a href="./delete-account/">Delete Account</a>
+        <a href="mailto:support@maplebrief.ca">support@maplebrief.ca</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Plug in your Formspree endpoint (e.g. "https://formspree.io/f/yourFormId")
+    // or a Firebase Cloud Function URL to collect real waitlist signups.
+    const WAITLIST_ENDPOINT = "";
+
+    document.getElementById('waitlistForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      const payload = {
+        email: document.getElementById('email').value.trim(),
+        province: document.getElementById('province').value,
+        platform: document.getElementById('platform').value,
+        crm: document.getElementById('crm').value.trim(),
+        submittedAt: new Date().toISOString()
+      };
+
+      btn.disabled = true;
+      btn.textContent = 'Submitting...';
+
+      try {
+        if (WAITLIST_ENDPOINT) {
+          const res = await fetch(WAITLIST_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error('Submission failed');
+        } else {
+          console.log('Waitlist signup (configure WAITLIST_ENDPOINT to save):', payload);
+        }
+        this.style.display = 'none';
+        document.getElementById('successBox').style.display = 'block';
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = 'Request Early Access →';
+        alert('Could not submit right now. Please email support@maplebrief.ca.');
+      }
+    });
+  </script>
+</body>
+</html>
